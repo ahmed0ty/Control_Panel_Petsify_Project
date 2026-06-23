@@ -295,10 +295,15 @@ const Dashboard = ({ fetchUsers, loading, handleLogout, users, filteredUsers, se
                         <Link to={`/user/${user.id}`} className="flex items-center space-x-3 group cursor-pointer">
                           <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center overflow-hidden border-2 border-white shadow-sm group-hover:ring-2 group-hover:ring-primary/50 transition-all">
                             {user.picture ? (
-                              <img src={`http://localhost:8000/uploads/user/${user.picture}`} alt="" className="w-full h-full object-cover" />
-                            ) : (
-                              <Users className="text-primary w-5 h-5" />
-                            )}
+  <img
+    src={user.picture.startsWith("http") ? user.picture : `https://petsify-project.onrender.com/uploads/user/${user.picture}`}
+    alt=""
+    className="w-full h-full object-cover"
+    onError={(e) => { e.target.onerror = null; e.target.style.display = 'none'; }}
+  />
+) : (
+  <Users className="text-primary w-5 h-5" />
+)}
                           </div>
                           <div>
                             <p className="font-bold text-gray-900 group-hover:text-primary transition-colors">{user.fullName}</p>

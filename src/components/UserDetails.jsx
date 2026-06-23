@@ -73,11 +73,11 @@ const UserDetails = () => {
     }
 
     const getProofUrl = () => {
-        if (user.role === 'sitter') return `/user/${user.proofOfExperience}`;
-        if (user.role === 'seller') return `/user/${user.proofOfBusiness}`;
-        if (user.role === 'clinic') return `/user/${user.professionalLicense}`;
-        return null;
-    };
+    if (user.role === 'sitter') return user.proofOfExperience;
+    if (user.role === 'seller') return user.proofOfBusiness;
+    if (user.role === 'clinic') return user.professionalLicense;
+    return null;
+};
 
     const getProofLabel = () => {
         if (user.role === 'sitter') return 'Proof of Experience';
@@ -122,7 +122,8 @@ const UserDetails = () => {
                                 <div className="w-32 h-32 rounded-3xl overflow-hidden border-4 border-white shadow-lg bg-muted flex items-center justify-center">
                                     {user.picture ? (
                                         <img
-                                            src={`${IMAGE_BASE_URL}/user/${user.picture}`}
+                                            src={user.picture?.startsWith("http") ? user.picture : `${IMAGE_BASE_URL}/user/${user.picture}`}
+
                                             alt={user.fullName}
                                             className="w-full h-full object-cover"
                                             onError={(e) => {
@@ -219,8 +220,9 @@ const UserDetails = () => {
 
                                         <div className="relative group rounded-xl overflow-hidden border-2 border-dashed border-muted bg-white aspect-video flex flex-col items-center justify-center gap-4 transition-all hover:border-primary/50">
                                             <img
-                                                src={`${IMAGE_BASE_URL}${getProofUrl()}`}
-                                                alt={getProofLabel()}
+                                              src={getProofUrl()?.startsWith("http") ? getProofUrl() : `${IMAGE_BASE_URL}/${user.role}/${getProofUrl()}`}
+
+
                                                 className="absolute inset-0 w-full h-full object-contain p-2 opacity-40 group-hover:opacity-100 transition-opacity"
                                             />
                                             <div className="z-10 bg-white/80 backdrop-blur-md px-6 py-3 rounded-full shadow-lg flex items-center gap-2 font-bold text-primary opacity-100 group-hover:opacity-0 transition-opacity">
@@ -228,7 +230,8 @@ const UserDetails = () => {
                                                 View Document
                                             </div>
                                             <a
-                                                href={`${IMAGE_BASE_URL}${getProofUrl()}`}
+                                                href={getProofUrl()?.startsWith("http") ? getProofUrl() : `${IMAGE_BASE_URL}${getProofUrl()}`}
+
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 className="absolute bottom-4 right-4 p-2 bg-primary text-white rounded-full shadow-xl opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all hover:scale-110"
